@@ -6,78 +6,65 @@ const Footer = () => {
     <footer className="bg-footer-bg text-text-primary py-8 mt-auto shadow-inner">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          
+          {/* العمود الأول: اسم التطبيق */}
           <div className="flex flex-col items-start">
             <h2 className="text-2xl font-bold mb-4">To-Do App</h2>
             <p className="text-sm text-text-secondary">
               Gérez vos tâches efficacement avec style et simplicité.
             </p>
           </div>
+
+          {/* العمود الثاني: الروابط المفيدة */}
           <div>
             <h3 className="text-lg font-semibold mb-4">Liens Utiles</h3>
             <ul className="space-y-2">
               <li>
-                <a
-                  href="/"
-                  className="hover:text-accent transition-colors duration-300"
-                >
+                <a href="/" className="hover:text-accent transition-colors duration-300">
                   Accueil
                 </a>
               </li>
               <li>
-                <a
-                  href="/about"
-                  className="hover:text-accent transition-colors duration-300"
-                >
+                <a href="/about" className="hover:text-accent transition-colors duration-300">
                   À propos
                 </a>
               </li>
               <li>
-                <a
-                  href="/contact"
-                  className="hover:text-accent transition-colors duration-300"
-                >
+                <a href="/contact" className="hover:text-accent transition-colors duration-300">
                   Contact
                 </a>
               </li>
               <li>
-                <a
-                  href="/privacy"
-                  className="hover:text-accent transition-colors duration-300"
-                >
+                <a href="/privacy" className="hover:text-accent transition-colors duration-300">
                   Politique de confidentialité
                 </a>
               </li>
             </ul>
           </div>
+
+          {/* العمود الثالث: المصادر */}
           <div>
             <h3 className="text-lg font-semibold mb-4">Ressources</h3>
             <ul className="space-y-2">
               <li>
-                <a
-                  href="/docs"
-                  className="hover:text-accent transition-colors duration-300"
-                >
+                <a href="/docs" className="hover:text-accent transition-colors duration-300">
                   Documentation
                 </a>
               </li>
               <li>
-                <a
-                  href="/faq"
-                  className="hover:text-accent transition-colors duration-300"
-                >
+                <a href="/faq" className="hover:text-accent transition-colors duration-300">
                   FAQ
                 </a>
               </li>
               <li>
-                <a
-                  href="/blog"
-                  className="hover:text-accent transition-colors duration-300"
-                >
+                <a href="/blog" className="hover:text-accent transition-colors duration-300">
                   Blog
                 </a>
               </li>
             </ul>
           </div>
+
+          {/* العمود الرابع: وسائل التواصل الاجتماعي */}
           <div>
             <h3 className="text-lg font-semibold mb-4">Suivez-nous</h3>
             <div className="flex space-x-4">
@@ -106,19 +93,17 @@ const Footer = () => {
                 <FaLinkedin />
               </a>
             </div>
-            <p className="text-sm mt-4 text-text-secondary">
-              © {new Date().getFullYear()} To-Do App. Tous droits réservés.
-            </p>
           </div>
-        </div>
-        {/* Ligne de séparation */}
 
+        </div>
+
+        {/* خط الفصل السفلي الممتد مع الحقوق واسم المطورة */}
         <div className="border-t border-base-content/10 mt-8 pt-4 text-center">
           <p className="text-sm opacity-70">
             © {new Date().getFullYear()} To-Do App. Tous droits réservés.
           </p>
-          <p className="text-sm opacity-70">
-            Réalisé par Youness KHAMLICHI IDRISSI.
+          <p className="text-sm opacity-70 mt-1">
+            Réalisé avec ❤️ par <span className="font-semibold text-accent">Rania Lasri</span>.
           </p>
         </div>
       </div>
