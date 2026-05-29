@@ -18,7 +18,6 @@ const TaskForm = ({ setTasks }) => {
       const res = await api.post("/tasks", dataToSend);
 
       if (res.data) {
-    
         const fixedTask = {
           ...res.data,
           status: statut 
@@ -65,6 +64,7 @@ const TaskForm = ({ setTasks }) => {
           }}
           required
         />
+        
         <select
           value={statut}
           onChange={(e) => setStatut(e.target.value)}
@@ -83,8 +83,9 @@ const TaskForm = ({ setTasks }) => {
         >
           <option value="todo">Aujourd'hui</option>
           <option value="doing">Cette semaine</option>
-          <option value="done">Plus tard</option>
+          <option value="done">Terminé</option>
         </select>
+
         <button type="submit" style={{
           background: "linear-gradient(135deg, #ec4899, #8b5cf6)",
           color: "white",
