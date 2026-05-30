@@ -34,4 +34,4 @@ app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
 
-module.exports = app; // مهم جداً لـ Vercel ليعامل السيرفر كـ Serverless Function
+module.exports = app;
