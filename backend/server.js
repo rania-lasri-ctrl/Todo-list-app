@@ -12,10 +12,14 @@ connectDB();
 
 // 3. إعدادات الـ CORS والـ Middlewares (تم حذف السلاش الزائدة وتصحيحها)
 app.use(cors({
-  origin: [
-    "http://localhost:3000", 
-    "https://to-do-list-green-chi-38.vercel.app" // 🌟 تم تعديلها وحذف الـ / من الآخر
-  ], 
+  origin: function (origin, callback) {
+    // السماح بأي لوكال هوست محلي أو برابط الـ فرونتد الرسمي على فيرسيل
+    if (!origin || origin.startsWith("http://localhost:") || origin === "https://to-do-list-green-chi-38.vercel.app") {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
   methods: ["GET", "POST", "PUT", "DELETE"],
   allowedHeaders: ["Content-Type", "Authorization", "x-auth-token", "token"]
 }));
