@@ -103,7 +103,7 @@ const Footer = () => {
             © {new Date().getFullYear()} To-Do App. Tous droits réservés.
           </p>
           <p className="text-sm opacity-70 mt-1">
-            Réalisé avec ❤️ par <span className="font-semibold text-accent">Rania Lasri</span>.
+            Réalisé  par <span className="font-semibold text-accent">Rania Lasri</span>.
           </p>
         </div>
       </div>

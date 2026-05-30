@@ -2,104 +2,61 @@ import React, { useState } from "react";
 import api from "../axiosConfig";
 
 const TaskForm = ({ setTasks }) => {
-  const [titre, setTitre] = useState("");
-  const [statut, setStatut] = useState("todo"); 
+  const [title, setTitle] = useState("");
+  const [status, setStatus] = useState("todo"); 
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!titre.trim()) return;
-
-    const dataToSend = {
-      title: titre,
-      status: statut
-    };
+    
+    if (!title.trim()) {
+      alert("Veuillez saisir un titre pour la tâche");
+      return;
+    }
 
     try {
-      const res = await api.post("/tasks", dataToSend);
+      // نرسل فقط العناوين والحالة البرمجية المتوافقة (todo أو doing)
+      const taskData = { title, status };
 
-      if (res.data) {
-        const fixedTask = {
-          ...res.data,
-          status: statut 
-        };
-
-        setTasks((prev) => {
-          const currentTasks = Array.isArray(prev) ? prev : [];
-          return [...currentTasks, fixedTask];
-        });
-        
-        setTitre(""); 
-      }
+      const res = await api.post("/tasks", taskData);
+      
+      // تحديث الواجهة مباشرة بالرد الناجح من السيرفر
+      setTasks((prev) => [...prev, res.data]);
+      setTitle("");
     } catch (err) {
-      console.error("Erreur lors de l'ajout:", err);
+      console.error("Erreur détaillée du serveur:", err.response?.data || err.message);
+      alert("Erreur lors de l'ajout. Vérifiez la console.");
     }
   };
 
   return (
-    <div style={{
-      background: "rgba(255, 255, 255, 0.75)",
-      backdropFilter: "blur(12px)",
-      WebkitBackdropFilter: "blur(12px)",
-      padding: "20px",
-      borderRadius: "16px",
-      boxShadow: "0 10px 25px rgba(0,0,0,0.05)",
-      border: "1px solid rgba(255, 255, 255, 0.3)"
-    }}>
-      <form onSubmit={handleSubmit} style={{ display: "flex", gap: "15px", flexWrap: "wrap" }}>
+    <form onSubmit={handleSubmit} className="bg-base-100 p-4 rounded-2xl shadow-sm flex flex-col md:flex-row items-center gap-4 w-full relative z-10">
+      <div className="w-full md:flex-1">
         <input
           type="text"
           placeholder="Que devez-vous faire ?"
-          value={titre}
-          onChange={(e) => setTitre(e.target.value)}
-          style={{
-            flex: "2",
-            minWidth: "200px",
-            padding: "12px 16px",
-            border: "1px solid rgba(0,0,0,0.1)",
-            borderRadius: "12px",
-            fontSize: "15px",
-            outline: "none",
-            background: "#ffffff",
-            color: "#1e1b4b"
-          }}
-          required
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          className="input input-bordered w-full focus:outline-none focus:border-primary text-base-content"
         />
-        
+      </div>
+
+      <div className="w-full md:w-auto">
         <select
-          value={statut}
-          onChange={(e) => setStatut(e.target.value)}
-          style={{
-            flex: "1",
-            minWidth: "150px",
-            padding: "12px 16px",
-            border: "1px solid rgba(0,0,0,0.1)",
-            borderRadius: "12px",
-            fontSize: "15px",
-            outline: "none",
-            background: "#ffffff",
-            cursor: "pointer",
-            color: "#1e1b4b"
-          }}
+          value={status}
+          onChange={(e) => setStatus(e.target.value)}
+          className="select select-bordered w-full md:w-48 text-base-content/80"
         >
           <option value="todo">Aujourd'hui</option>
           <option value="doing">Cette semaine</option>
-          <option value="done">Terminé</option>
         </select>
+      </div>
 
-        <button type="submit" style={{
-          background: "linear-gradient(135deg, #ec4899, #8b5cf6)",
-          color: "white",
-          border: "none",
-          padding: "12px 24px",
-          borderRadius: "12px",
-          cursor: "pointer",
-          fontWeight: "600",
-          boxShadow: "0 4px 12px rgba(139, 92, 246, 0.2)"
-        }}>
+      <div className="w-full md:w-auto shrink-0">
+        <button type="submit" className="btn bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white border-none w-full md:w-auto px-6 shadow-md transition-all active:scale-95">
           + Ajouter
         </button>
-      </form>
-    </div>
+      </div>
+    </form>
   );
 };
 

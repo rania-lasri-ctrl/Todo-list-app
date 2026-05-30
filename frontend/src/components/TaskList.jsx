@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import api from "../axiosConfig";
 
 const TaskList = ({ tasks = [], setTasks }) => {
- 
+  
+  // ضبط الحالات البرمجية لتطابق الـ Schema في السيرفر
   const columns = [
     { title: "Aujourd'hui", status: "todo" },
     { title: "Cette semaine", status: "doing" },
@@ -62,6 +63,7 @@ const TaskList = ({ tasks = [], setTasks }) => {
     const taskId = task._id || task.id;
     let newStatus = "done";
 
+    // إذا كانت المهمة مكتملة وألغينا التحديد، نعيدها إلى عمود "todo" الافتراضي
     if (task.status === "done") {
       newStatus = "todo";
     }
@@ -95,6 +97,7 @@ const TaskList = ({ tasks = [], setTasks }) => {
     >
       {columns.map((column) => {
      
+        // تصفية دقيقة مبنية على الحالات الكلاسيكية المتوافقة مع قاعدة البيانات
         const filteredTasks = tasks.filter(
           (task) => (task.status || "todo") === column.status
         );
@@ -197,7 +200,7 @@ const TaskList = ({ tasks = [], setTasks }) => {
                               {task.title}
                             </h3>
                             <small style={{ color: "#6b7280", fontSize: "11px" }}>
-                              {task.createdAt ? new Date(task.createdAt).toLocaleDateString("fr-FR") : "29/05/2026"}
+                              {task.createdAt ? new Date(task.createdAt).toLocaleDateString("fr-FR") : "30/05/2026"}
                             </small>
                           </div>
                         </div>

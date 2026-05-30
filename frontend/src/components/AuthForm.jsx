@@ -10,33 +10,24 @@ const AuthForm = ({ setToken }) => {
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
-    setLoading(true);
+  e.preventDefault();
+  setLoading(true); // يبدأ التحميل هنا
+
+  try {
+    const res = await api.post("/auth/login", { email, password });
     
-    // Déterminer le lien approprié en fonction de la situation actuelle    
-    const endpoint = isLogin ? "/auth/login" : "/auth/register";
-
-    try {
-      const res = await api.post(endpoint, { email, password });
-      
-      // Si la connexion réussit, nous enregistrons le jeton
-      if (isLogin && res.data?.token) {
-        localStorage.setItem("token", res.data.token);
-        setToken(res.data.token);
-      } else if (!isLogin) {
-        // S'il s'agit d'un nouveau compte, nous le basculons automatiquement en mode de connexion
-        setIsLogin(true);
-        setError("Compte créé avec succès ! Connectez-vous.");
-      }
-    } catch (err) {
-      console.error("Erreur d'authentification:", err);
-      setError(err.response?.data?.message || "Une erreur est survenue. Veuillez réessayer.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
+    // حفظ التوكين الصافي
+    localStorage.setItem("token", res.data.token);
+    
+    // تحويل المستخدم فوراً إلى الصفحة الرئيسية
+    window.location.href = "/"; 
+  } catch (err) {
+    console.error("Erreur de connexion:", err.response?.data || err.message);
+    alert(err.response?.data?.message || "Identifiants incorrects ou problème serveur");
+  } finally {
+    setLoading(false); // 🚨 حاسم جداً: إيقاف كلمة Chargement... في كل الأحوال سواءً نجح أو فشل!
+  }
+};
   return (
     <div style={{
       minHeight: "100vh",
