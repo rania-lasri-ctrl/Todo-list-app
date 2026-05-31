@@ -1,17 +1,19 @@
-import axios from 'axios';
+import axios from "axios";
 
 const api = axios.create({
-  baseURL: 'https://todo-list-api-nine-bay.vercel.app/api',
+  baseURL: "http://localhost:5001/api",
 });
+
 
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem("token");
+    
+   
     if (token) {
-      // إرسال التوكين بالطريقتين الأكثر شيوعاً لتغطية أي أسلوب متبع في ملف الـ auth middleware لديكِ
-      config.headers['Authorization'] = `Bearer ${token}`;
-      config.headers['x-auth-token'] = token;
+      config.headers["x-auth-token"] = token;
     }
+    
     return config;
   },
   (error) => {

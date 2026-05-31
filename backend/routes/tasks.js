@@ -1,120 +1,68 @@
 const express = require("express");
 const router = express.Router();
-
 const Task = require("../models/Task");
 const auth = require("../middleware/auth");
 
 
-// =========================
-// GET TASKS
-// =========================
 router.get("/", auth, async (req, res) => {
   try {
     const tasks = await Task.find({ user: req.user.id });
     res.json(tasks);
   } catch (err) {
-    console.error(err);
-    res.status(500).json({
-      message: "Erreur serveur",
-    });
+    res.status(500).json({ message: "Erreur serveur lors de la récupération" });
   }
 });
 
 
-// =========================
-// ADD TASK
-// =========================
 router.post("/", auth, async (req, res) => {
   try {
-    const task = new Task({
+    const newTask = new Task({
       title: req.body.title,
       status: req.body.status || "todo",
-      user: req.user.id,
+      user: req.user.id, 
     });
 
-    await task.save();
-
-    res.json(task);
-
+    const savedTask = await newTask.save();
+    res.status(201).json(savedTask);
   } catch (err) {
-    console.error(err);
-
-    res.status(500).json({
-      message: "Erreur serveur",
-    });
+    res.status(500).json({ message: "Erreur lors de l'ajout" });
   }
 });
 
 
-// =========================
-// UPDATE TASK
-// =========================
 router.put("/:id", auth, async (req, res) => {
   try {
-
     const updatedTask = await Task.findOneAndUpdate(
-      {
-        _id: req.params.id,
-        user: req.user.id,
-      },
-      {
-        title: req.body.title,
-        status: req.body.status,
-      },
-      {
-        new: true,
-      }
+      { _id: req.params.id, user: req.user.id },
+      { $set: { title: req.body.title, status: req.body.status } },
+      { new: true }
     );
 
     if (!updatedTask) {
-      return res.status(404).json({
-        message: "Tâche non trouvée",
-      });
+      return res.status(404).json({ message: "Tâche non trouvée ou accès refusé" });
     }
 
     res.json(updatedTask);
-
   } catch (err) {
-    console.error(err);
-
-    res.status(500).json({
-      message: "Erreur modification",
-    });
+    res.status(500).json({ message: "Erreur lors de la modification" });
   }
 });
 
 
-// =========================
-// DELETE TASK
-// =========================
 router.delete("/:id", auth, async (req, res) => {
   try {
-
-    const task = await Task.findOne({
-      _id: req.params.id,
-      user: req.user.id,
+    const deletedTask = await Task.findOneAndDelete({ 
+      _id: req.params.id, 
+      user: req.user.id 
     });
 
-    if (!task) {
-      return res.status(404).json({
-        message: "Tâche non trouvée",
-      });
+    if (!deletedTask) {
+      return res.status(404).json({ message: "Tâche non trouvée ou accès refusé" });
     }
 
-    await Task.deleteOne({
-      _id: req.params.id,
-    });
-
-    res.json({
-      message: "Tâche supprimée",
-    });
-
+    res.json({ message: "Tâche supprimée avec succès" });
   } catch (err) {
-    console.error(err);
-
-    res.status(500).json({
-      message: "Erreur suppression",
-    });
+    res.status(500).json({ message: "Erreur lors de la suppression" });
   }
 });
 

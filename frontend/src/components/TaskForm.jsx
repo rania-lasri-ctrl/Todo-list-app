@@ -3,60 +3,50 @@ import api from "../axiosConfig";
 
 const TaskForm = ({ setTasks }) => {
   const [title, setTitle] = useState("");
-  const [status, setStatus] = useState("todo"); 
+  const [status, setStatus] = useState("todo");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    if (!title.trim()) {
-      alert("Veuillez saisir un titre pour la tâche");
-      return;
-    }
+    if (!title.trim()) return;
 
     try {
-      // نرسل فقط العناوين والحالة البرمجية المتوافقة (todo أو doing)
-      const taskData = { title, status };
-
-      const res = await api.post("/tasks", taskData);
-      
-      // تحديث الواجهة مباشرة بالرد الناجح من السيرفر
+      const res = await api.post("/tasks", { title, status });
       setTasks((prev) => [...prev, res.data]);
       setTitle("");
     } catch (err) {
-      console.error("Erreur détaillée du serveur:", err.response?.data || err.message);
-      alert("Erreur lors de l'ajout. Vérifiez la console.");
+      console.error("Erreur lors de l'ajout :", err);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-base-100 p-4 rounded-2xl shadow-sm flex flex-col md:flex-row items-center gap-4 w-full relative z-10">
-      <div className="w-full md:flex-1">
-        <input
-          type="text"
-          placeholder="Que devez-vous faire ?"
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          className="input input-bordered w-full focus:outline-none focus:border-primary text-base-content"
-        />
-      </div>
+    <form
+  onSubmit={handleSubmit}
+  className="bg-base-100 rounded-3xl p-6 shadow-lg border border-base-300 flex flex-col md:flex-row gap-4 items-center"
+>
+  <input
+    type="text"
+    placeholder="Que devez-vous faire ?"
+    className="input input-bordered w-full md:flex-grow"
+    value={title}
+    onChange={(e) => setTitle(e.target.value)}
+  />
 
-      <div className="w-full md:w-auto">
-        <select
-          value={status}
-          onChange={(e) => setStatus(e.target.value)}
-          className="select select-bordered w-full md:w-48 text-base-content/80"
-        >
-          <option value="todo">Aujourd'hui</option>
-          <option value="doing">Cette semaine</option>
-        </select>
-      </div>
+  <select
+    className="select select-bordered"
+    value={status}
+    onChange={(e) => setStatus(e.target.value)}
+  >
+    <option value="todo">Aujourd'hui</option>
+    <option value="doing">Cette semaine</option>
+  </select>
 
-      <div className="w-full md:w-auto shrink-0">
-        <button type="submit" className="btn bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white border-none w-full md:w-auto px-6 shadow-md transition-all active:scale-95">
-          + Ajouter
-        </button>
-      </div>
-    </form>
+  <button
+    type="submit"
+    className="btn btn-primary font-bold px-8"
+  >
+    + Ajouter
+  </button>
+</form>
   );
 };
 

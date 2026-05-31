@@ -3,92 +3,100 @@ import { FaGithub, FaTwitter, FaLinkedin } from "react-icons/fa";
 
 const Footer = () => {
   return (
-    <footer className="bg-footer-bg text-text-primary py-8 mt-auto shadow-inner">
-      <div className="container mx-auto px-4">
+    <footer className="bg-base-300 text-base-content mt-20 rounded-t-3xl">
+      <div className="container mx-auto px-6 py-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          
-          {/* العمود الأول: اسم التطبيق */}
-          <div className="flex flex-col items-start">
-            <h2 className="text-2xl font-bold mb-4">To-Do App</h2>
-            <p className="text-sm text-text-secondary">
+
+          <div>
+            <h2 className="text-2xl font-bold mb-4">
+              To-Do App
+            </h2>
+            <p className="opacity-70">
               Gérez vos tâches efficacement avec style et simplicité.
             </p>
           </div>
 
-          {/* العمود الثاني: الروابط المفيدة */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Liens Utiles</h3>
+            <h3 className="font-semibold text-lg mb-4">
+              Liens Utiles
+            </h3>
+
             <ul className="space-y-2">
               <li>
-                <a href="/" className="hover:text-accent transition-colors duration-300">
+                <a href="#" className="hover:text-primary transition-colors">
                   Accueil
                 </a>
               </li>
+
               <li>
-                <a href="/about" className="hover:text-accent transition-colors duration-300">
+                <a href="#" className="hover:text-primary transition-colors">
                   À propos
                 </a>
               </li>
+
               <li>
-                <a href="/contact" className="hover:text-accent transition-colors duration-300">
+                <a href="#" className="hover:text-primary transition-colors">
                   Contact
                 </a>
               </li>
+
               <li>
-                <a href="/privacy" className="hover:text-accent transition-colors duration-300">
+                <a href="#" className="hover:text-primary transition-colors">
                   Politique de confidentialité
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* العمود الثالث: المصادر */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Ressources</h3>
+            <h3 className="font-semibold text-lg mb-4">
+              Ressources
+            </h3>
+
             <ul className="space-y-2">
               <li>
-                <a href="/docs" className="hover:text-accent transition-colors duration-300">
+                <a href="#" className="hover:text-primary transition-colors">
                   Documentation
                 </a>
               </li>
+
               <li>
-                <a href="/faq" className="hover:text-accent transition-colors duration-300">
+                <a href="#" className="hover:text-primary transition-colors">
                   FAQ
                 </a>
               </li>
+
               <li>
-                <a href="/blog" className="hover:text-accent transition-colors duration-300">
+                <a href="#" className="hover:text-primary transition-colors">
                   Blog
                 </a>
               </li>
             </ul>
           </div>
 
-          {/* العمود الرابع: وسائل التواصل الاجتماعي */}
           <div>
-            <h3 className="text-lg font-semibold mb-4">Suivez-nous</h3>
-            <div className="flex space-x-4">
+            <h3 className="font-semibold text-lg mb-4">
+              Suivez-nous
+            </h3>
+
+            <div className="flex gap-4">
               <a
-                href="https://github.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-2xl hover:text-accent transition-colors duration-300"
+                href="#"
+                className="text-2xl hover:text-primary transition-all duration-300 hover:scale-110"
               >
                 <FaGithub />
               </a>
+
               <a
-                href="https://twitter.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-2xl hover:text-accent transition-colors duration-300"
+                href="#"
+                className="text-2xl hover:text-primary transition-all duration-300 hover:scale-110"
               >
                 <FaTwitter />
               </a>
+
               <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-2xl hover:text-accent transition-colors duration-300"
+                href="#"
+                className="text-2xl hover:text-primary transition-all duration-300 hover:scale-110"
               >
                 <FaLinkedin />
               </a>
@@ -97,13 +105,18 @@ const Footer = () => {
 
         </div>
 
-        {/* خط الفصل السفلي الممتد مع الحقوق واسم المطورة */}
-        <div className="border-t border-base-content/10 mt-8 pt-4 text-center">
-          <p className="text-sm opacity-70">
+        <div className="divider"></div>
+
+        <div className="text-center">
+          <p className="opacity-70">
             © {new Date().getFullYear()} To-Do App. Tous droits réservés.
           </p>
-          <p className="text-sm opacity-70 mt-1">
-            Réalisé  par <span className="font-semibold text-accent">Rania Lasri</span>.
+
+          <p className="mt-2">
+            Réalisé par{" "}
+            <span className="font-semibold text-primary">
+              Rania Lasri
+            </span>
           </p>
         </div>
       </div>

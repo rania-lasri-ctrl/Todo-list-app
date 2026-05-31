@@ -2,186 +2,100 @@ import React, { useState } from "react";
 import api from "../axiosConfig";
 
 const AuthForm = ({ setToken }) => {
-  // Basculement entre le mode de connexion et le mode d'inscription
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
-  setLoading(true); // يبدأ التحميل هنا
+    e.preventDefault();
+    setLoading(true);
 
-  try {
-    const res = await api.post("/auth/login", { email, password });
-    
-    // حفظ التوكين الصافي
-    localStorage.setItem("token", res.data.token);
-    
-    // تحويل المستخدم فوراً إلى الصفحة الرئيسية
-    window.location.href = "/"; 
-  } catch (err) {
-    console.error("Erreur de connexion:", err.response?.data || err.message);
-    alert(err.response?.data?.message || "Identifiants incorrects ou problème serveur");
-  } finally {
-    setLoading(false); // 🚨 حاسم جداً: إيقاف كلمة Chargement... في كل الأحوال سواءً نجح أو فشل!
-  }
-};
+    try {
+      const res = await api.post("/auth/login", { email, password });
+
+      localStorage.setItem("token", res.data.token);
+
+      window.location.href = "/";
+    } catch (err) {
+      alert(err.response?.data?.message || "Erreur serveur");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <div style={{
-      minHeight: "100vh",
-      width: "100vw",
-      background: "linear-gradient(135deg, #f472b6 0%, #a855f7 50%, #6366f1 100%)",
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center",
-      fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-      margin: 0,
-      padding: "20px",
-      boxSizing: "border-box"
-    }}>
+    <div className="min-h-screen w-full flex items-center justify-center bg-base-200 px-4">
       
-      <div style={{
-        background: "rgba(255, 255, 255, 0.25)",
-        backdropFilter: "blur(16px)",
-        WebkitBackdropFilter: "blur(16px)",
-        borderRadius: "24px",
-        padding: "40px 30px",
-        width: "100%",
-        maxWidth: "420px",
-        boxShadow: "0 20px 40px rgba(0, 0, 0, 0.1)",
-        border: "1px solid rgba(255, 255, 255, 0.3)",
-        boxSizing: "border-box",
-        textAlign: "center"
-      }}>
-        
-        <h2 style={{
-          margin: "0 0 10px 0",
-          color: "#ffffff",
-          fontSize: "28px",
-          fontWeight: "800",
-          letterSpacing: "0.5px"
-        }}>
+      <div className="w-full max-w-md bg-base-100 shadow-xl rounded-3xl p-8 border border-base-300">
+
+        <h2 className="text-3xl font-bold text-center text-base-content">
           {isLogin ? "Connexion" : "Inscription"}
         </h2>
-        
-        <p style={{
-          margin: "0 0 30px 0",
-          color: "rgba(255, 255, 255, 0.85)",
-          fontSize: "14px"
-        }}>
-          {isLogin ? "Ravi de vous revoir ! Accédez à vos tâches." : "Créez un compte pour organiser votre journée."}
+
+        <p className="text-center text-base-content/70 mt-2 mb-6 text-sm">
+          {isLogin
+            ? "Ravi de vous revoir !"
+            : "Créez un compte pour commencer"}
         </p>
 
-        {error && (
-          <div style={{
-            background: error.includes("succès") ? "rgba(34, 197, 94, 0.2)" : "rgba(239, 68, 68, 0.2)",
-            border: `1px solid ${error.includes("succès") ? "rgba(34, 197, 94, 0.4)" : "rgba(239, 68, 68, 0.4)"}`,
-            color: "#ffffff",
-            padding: "12px",
-            borderRadius: "12px",
-            marginBottom: "20px",
-            fontSize: "14px",
-            fontWeight: "500"
-          }}>
-            {error}
-          </div>
-        )}
+        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
 
-        <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
-          
-          <div style={{ textAlign: "left" }}>
-            <label style={{ display: "block", color: "#ffffff", fontSize: "13px", fontWeight: "600", marginBottom: "6px", marginLeft: "4px" }}>
-              Adresse Email
+          <div>
+            <label className="label">
+              <span className="label-text">Email</span>
             </label>
+
             <input
               type="email"
               placeholder="exemple@mail.com"
+              className="input input-bordered w-full"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              style={{
-                width: "100%",
-                padding: "14px 16px",
-                border: "1px solid rgba(255, 255, 255, 0.4)",
-                borderRadius: "12px",
-                fontSize: "15px",
-                outline: "none",
-                background: "rgba(255, 255, 255, 0.9)",
-                color: "#1e1b4b",
-                boxSizing: "border-box",
-                transition: "0.3s"
-              }}
             />
           </div>
 
-          <div style={{ textAlign: "left" }}>
-            <label style={{ display: "block", color: "#ffffff", fontSize: "13px", fontWeight: "600", marginBottom: "6px", marginLeft: "4px" }}>
-              Mot de passe
+          <div>
+            <label className="label">
+              <span className="label-text">Mot de passe</span>
             </label>
+
             <input
               type="password"
               placeholder="••••••••"
+              className="input input-bordered w-full"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              style={{
-                width: "100%",
-                padding: "14px 16px",
-                border: "1px solid rgba(255, 255, 255, 0.4)",
-                borderRadius: "12px",
-                fontSize: "15px",
-                outline: "none",
-                background: "rgba(255, 255, 255, 0.9)",
-                color: "#1e1b4b",
-                boxSizing: "border-box",
-                transition: "0.3s"
-              }}
             />
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            style={{
-              background: "linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)",
-              color: "#ffffff",
-              border: "none",
-              padding: "14px",
-              borderRadius: "12px",
-              fontSize: "16px",
-              fontWeight: "700",
-              cursor: loading ? "not-allowed" : "pointer",
-              boxSizing: "border-box",
-              boxShadow: "0 8px 20px rgba(139, 92, 246, 0.3)",
-              transition: "0.3s",
-              marginTop: "10px",
-              opacity: loading ? 0.7 : 1
-            }}
+            className="btn btn-primary w-full"
           >
-            {loading ? "Chargement..." : isLogin ? "Se connecter" : "S'inscrire"}
+            {loading
+              ? "Chargement..."
+              : isLogin
+              ? "Se connecter"
+              : "S'inscrire"}
           </button>
+
         </form>
 
-        <div style={{ marginTop: "25px" }}>
+        <div className="text-center mt-6">
+
           <button
-            onClick={() => {
-              setIsLogin(!isLogin);
-              setError("");
-            }}
-            style={{
-              background: "transparent",
-              border: "none",
-              color: "#ffffff",
-              fontSize: "13px",
-              cursor: "pointer",
-              textDecoration: "underline",
-              opacity: 0.9
-            }}
+            onClick={() => setIsLogin(!isLogin)}
+            className="text-sm text-primary hover:underline"
           >
-            {isLogin ? "Changer pour créer un compte" : "Vous avez déjà un compte ? Se connecter"}
+            {isLogin
+              ? "Créer un compte"
+              : "Déjà un compte ? Se connecter"}
           </button>
+
         </div>
 
       </div>
